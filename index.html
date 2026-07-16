@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cityhaus Weinfelden — Kunst &amp; Kultur seit 1953</title>
+<meta name="description" content="Cityhaus Weinfelden: historisches Geschäftshaus von 1953 mit Ateliers, Ladengeschäften und Pop-up-Galerie.">
+
+<!-- Google Fonts: Fraunces -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+
+<!-- Leaflet (Kontakt: Variante A) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <a href="#home" class="logo-link">
+        <img src="assets/cityhaus-logo.svg" alt="" class="logo-icon" aria-hidden="true">
+        <span class="wordmark">CITYHAUS</span>
+      </a>
+      <p class="founded" data-i18n="founded_label">Gegründet 1953</p>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Sprache wählen">
+      <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Menü öffnen</span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#galerie" data-i18n="nav_galerie">Galerie</a></li>
+        <li><a href="#geschichte" data-i18n="nav_geschichte">Geschichte</a></li>
+        <li><a href="#ausstellungen" data-i18n="nav_ausstellungen">Ausstellungen</a></li>
+        <li><a href="#veranstaltungen" data-i18n="nav_veranstaltungen">Veranstaltungen</a></li>
+        <li><a href="#kuenstler" data-i18n="nav_kuenstler">Künstler</a></li>
+        <li><a href="#publikationen" data-i18n="nav_publikationen">Publikationen</a></li>
+        <li><a href="#kontakt" data-i18n="nav_kontakt">Besucherinfo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. HERO / HOME ============ -->
+  <section id="home" class="section hero-section">
+    <div class="container">
+      <figure class="hero-frame">
+        <img src="assets/cityhaus.png" alt="Cityhaus Weinfelden, Eckgebäude" class="hero-img">
+        <figcaption class="hero-caption">Cityhaus Weinfelden — Pestalozzistrasse 12</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 2. GESCHICHTE ============ -->
+  <section id="geschichte" class="section section-tint">
+    <div class="container">
+      <h2 class="section-title" data-i18n="geschichte_title">Cityhaus</h2>
+
+      <!-- Geschichte: Variante A - Editorial-Spalte -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Editorial-Spalte</p>
+        <div class="editorial-column">
+          <p class="pull-line">Ein elegantes, abgerundetes Geschäftshaus — errichtet 1953 von August Bächle.</p>
+          <p>Das Geschäftshaus wurde von August Bächle 1953 erbaut. Es entstand ein elegantes, abgerundetes Gebäude mit einer starken Fassadengliederung. Die klar ablesbare Funktion der Bauteile wie Dach, Stütze, Geschossdecke, Brüstung und Fenster sowie die Auflösung der durchgehenden Mauerflächen sind typische Gestaltungsmerkmale der 1950er Jahre.</p>
+          <p>Das Thurgauer Tagblatt schrieb anlässlich der Eröffnung, es handle sich um das erste Geschäft in Weinfelden, das nicht mehr nur von der ortsansässigen Bevölkerung existieren könne. Es sei daher «der Begriff des Einzugsgebietes neu zu fruktifizieren».</p>
+          <p>Das Cityhaus steht noch heute für eine vielseitige Mischnutzung. Wohnen und Arbeiten. Ladengeschäfte, Werkstätten, Büros, Ateliers und Ausstellungsräume bieten einen spannenden und lebendigen Austausch.</p>
+          <img src="assets/cityhaus-facade.png" alt="Cityhaus Weinfelden, Schriftzug an der Fassade" class="facade-img-full">
+        </div>
+      </div>
+
+      <!-- Geschichte: Variante B - Bild-Text-Split -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Bild-Text-Split</p>
+        <div class="split-row">
+          <div class="split-media">
+            <img src="assets/cityhaus-facade.png" alt="Cityhaus Weinfelden, Schriftzug an der Fassade">
+          </div>
+          <div class="split-text">
+            <p>Das Geschäftshaus wurde von August Bächle 1953 erbaut. Es entstand ein elegantes, abgerundetes Gebäude mit einer starken Fassadengliederung. Die klar ablesbare Funktion der Bauteile wie Dach, Stütze, Geschossdecke, Brüstung und Fenster sowie die Auflösung der durchgehenden Mauerflächen sind typische Gestaltungsmerkmale der 1950er Jahre.</p>
+            <p>Das Thurgauer Tagblatt schrieb anlässlich der Eröffnung, es handle sich um das erste Geschäft in Weinfelden, das nicht mehr nur von der ortsansässigen Bevölkerung existieren könne. Es sei daher «der Begriff des Einzugsgebietes neu zu fruktifizieren».</p>
+            <p>Das Cityhaus steht noch heute für eine vielseitige Mischnutzung. Wohnen und Arbeiten. Ladengeschäfte, Werkstätten, Büros, Ateliers und Ausstellungsräume bieten einen spannenden und lebendigen Austausch.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geschichte: Variante C - Fakten-Leiste -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Fakten-Leiste</p>
+        <div class="facts-row">
+          <div class="facts-text">
+            <p>Das Geschäftshaus wurde von August Bächle 1953 erbaut. Es entstand ein elegantes, abgerundetes Gebäude mit einer starken Fassadengliederung. Die klar ablesbare Funktion der Bauteile wie Dach, Stütze, Geschossdecke, Brüstung und Fenster sowie die Auflösung der durchgehenden Mauerflächen sind typische Gestaltungsmerkmale der 1950er Jahre.</p>
+            <p>Das Thurgauer Tagblatt schrieb anlässlich der Eröffnung, es handle sich um das erste Geschäft in Weinfelden, das nicht mehr nur von der ortsansässigen Bevölkerung existieren könne. Es sei daher «der Begriff des Einzugsgebietes neu zu fruktifizieren».</p>
+            <p>Das Cityhaus steht noch heute für eine vielseitige Mischnutzung. Wohnen und Arbeiten. Ladengeschäfte, Werkstätten, Büros, Ateliers und Ausstellungsräume bieten einen spannenden und lebendigen Austausch.</p>
+          </div>
+          <aside class="facts-sidebar">
+            <p class="facts-heading">Fakten</p>
+            <ul>
+              <li><span class="fact-label">Baujahr:</span> 1953</li>
+              <li><span class="fact-label">Architekt:</span> August Bächle</li>
+              <li><span class="fact-label">Nutzung:</span> Wohnen, Gewerbe, Kunst</li>
+              <li><span class="fact-label">Stil:</span> Nachkriegsmoderne, 1950er Jahre</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. GALERIE ============ -->
+  <section id="galerie" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="galerie_title">Galerie</h2>
+
+      <!-- Galerie: Variante A - Grid -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Grid</p>
+
+        <h3 class="artist-label">Erna Hürzeler</h3>
+        <div class="gallery-grid">
+          <figure><img src="assets/gallery-3.svg" alt="Erna Hürzeler — Mädesüss"><figcaption>Mädesüss</figcaption></figure>
+          <figure><img src="assets/gallery-4.svg" alt="Erna Hürzeler — Teufelskralle"><figcaption>Teufelskralle</figcaption></figure>
+          <figure><img src="assets/gallery-7.svg" alt="Erna Hürzeler — Werk 3"><figcaption>Werk 3</figcaption></figure>
+          <figure><img src="assets/gallery-8.svg" alt="Erna Hürzeler — Werk 4"><figcaption>Werk 4</figcaption></figure>
+        </div>
+
+        <h3 class="artist-label">Arturo Di Maria</h3>
+        <div class="gallery-grid">
+          <figure><img src="assets/gallery-1.svg" alt="Arturo Di Maria — Reduktion I"><figcaption>Reduktion I</figcaption></figure>
+          <figure><img src="assets/gallery-2.svg" alt="Arturo Di Maria — Reduktion II"><figcaption>Reduktion II</figcaption></figure>
+          <figure><img src="assets/gallery-5.svg" alt="Arturo Di Maria — Werk 3"><figcaption>Werk 3</figcaption></figure>
+          <figure><img src="assets/gallery-6.svg" alt="Arturo Di Maria — Werk 4"><figcaption>Werk 4</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- Galerie: Variante B - Karussell -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Karussell</p>
+
+        <div class="carousel-unit">
+          <div class="carousel-head">
+            <h3 class="artist-label">Erna Hürzeler</h3>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" data-carousel-prev="carousel-huerzeler" aria-label="Zurück">&#8249;</button>
+              <button type="button" class="carousel-btn" data-carousel-next="carousel-huerzeler" aria-label="Weiter">&#8250;</button>
+            </div>
+          </div>
+          <div class="carousel-track" id="carousel-huerzeler">
+            <div class="carousel-item"><img src="assets/gallery-3.svg" alt="Erna Hürzeler — Mädesüss"></div>
+            <div class="carousel-item"><img src="assets/gallery-4.svg" alt="Erna Hürzeler — Teufelskralle"></div>
+            <div class="carousel-item"><img src="assets/gallery-7.svg" alt="Erna Hürzeler — Werk 3"></div>
+            <div class="carousel-item"><img src="assets/gallery-8.svg" alt="Erna Hürzeler — Werk 4"></div>
+          </div>
+        </div>
+
+        <div class="carousel-unit">
+          <div class="carousel-head">
+            <h3 class="artist-label">Arturo Di Maria</h3>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" data-carousel-prev="carousel-dimaria" aria-label="Zurück">&#8249;</button>
+              <button type="button" class="carousel-btn" data-carousel-next="carousel-dimaria" aria-label="Weiter">&#8250;</button>
+            </div>
+          </div>
+          <div class="carousel-track" id="carousel-dimaria">
+            <div class="carousel-item"><img src="assets/gallery-1.svg" alt="Arturo Di Maria — Reduktion I"></div>
+            <div class="carousel-item"><img src="assets/gallery-2.svg" alt="Arturo Di Maria — Reduktion II"></div>
+            <div class="carousel-item"><img src="assets/gallery-5.svg" alt="Arturo Di Maria — Werk 3"></div>
+            <div class="carousel-item"><img src="assets/gallery-6.svg" alt="Arturo Di Maria — Werk 4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galerie: Variante C - Liste mit Lightbox -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Liste mit Lightbox</p>
+        <div class="lightbox-list">
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-3.svg" data-lightbox-alt="Erna Hürzeler — Mädesüss">
+            <img src="assets/gallery-3.svg" alt="" aria-hidden="true"><span>Erna Hürzeler — Mädesüss</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-4.svg" data-lightbox-alt="Erna Hürzeler — Teufelskralle">
+            <img src="assets/gallery-4.svg" alt="" aria-hidden="true"><span>Erna Hürzeler — Teufelskralle</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-7.svg" data-lightbox-alt="Erna Hürzeler — Werk 3">
+            <img src="assets/gallery-7.svg" alt="" aria-hidden="true"><span>Erna Hürzeler — Werk 3</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-8.svg" data-lightbox-alt="Erna Hürzeler — Werk 4">
+            <img src="assets/gallery-8.svg" alt="" aria-hidden="true"><span>Erna Hürzeler — Werk 4</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-1.svg" data-lightbox-alt="Arturo Di Maria — Reduktion I">
+            <img src="assets/gallery-1.svg" alt="" aria-hidden="true"><span>Arturo Di Maria — Reduktion I</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-2.svg" data-lightbox-alt="Arturo Di Maria — Reduktion II">
+            <img src="assets/gallery-2.svg" alt="" aria-hidden="true"><span>Arturo Di Maria — Reduktion II</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-5.svg" data-lightbox-alt="Arturo Di Maria — Werk 3">
+            <img src="assets/gallery-5.svg" alt="" aria-hidden="true"><span>Arturo Di Maria — Werk 3</span>
+          </button>
+          <button type="button" class="lightbox-row" data-lightbox-src="assets/gallery-6.svg" data-lightbox-alt="Arturo Di Maria — Werk 4">
+            <img src="assets/gallery-6.svg" alt="" aria-hidden="true"><span>Arturo Di Maria — Werk 4</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. AUSSTELLUNGEN ============ -->
+  <section id="ausstellungen" class="section section-tint">
+    <div class="container">
+      <h2 class="section-title" data-i18n="ausstellungen_title">Ausstellungen</h2>
+      <p class="section-intro">Pop-up Galerie im Cityhaus.</p>
+
+      <!-- Ausstellungen: Variante A - Akkordeon -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Akkordeon</p>
+        <div class="accordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="accordion-title">Mädesüss trifft Teufelskralle</span>
+              <span class="accordion-meta">Erna Hürzeler · 18.10. – 29.11.2025</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <img src="assets/gallery-3.svg" alt="Erna Hürzeler — Mädesüss">
+              <p>Die Künstlerin Erna Hürzeler aus Wil zeigt botanisch inspirierte Werke, für die sie Farben direkt aus Pflanzen gewinnt. Die Ausstellung ist die zweite Show der neuen Pop-up-Galerie im Cityhaus.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="accordion-title">Kunst im Lagerraum+</span>
+              <span class="accordion-meta">Arturo Di Maria · 01.03. – 26.04.2025</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <img src="assets/gallery-1.svg" alt="Arturo Di Maria — Reduktion I">
+              <p class="accordion-subtitle">Concrete Art — 50 years Creative Power</p>
+              <p>Der aus Sizilien stammende, seit 25 Jahren im Thurgau lebende Arturo Di Maria zählt zu den letzten noch aktiven Vertretern der Konkreten Kunst. Seine Arbeiten zeichnen sich durch Klarheit und äusserste Präzision aus — ihn fasziniert «die totale Reduktion». Die Ausstellung zeigt einen Querschnitt seines Lebenswerks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ausstellungen: Variante B - Zeitstrahl -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Zeitstrahl</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">01.03. – 26.04.2025</span>
+              <h3>Kunst im Lagerraum+</h3>
+              <p class="timeline-meta">Arturo Di Maria</p>
+              <p class="accordion-subtitle">Concrete Art — 50 years Creative Power</p>
+              <p>Der aus Sizilien stammende, seit 25 Jahren im Thurgau lebende Arturo Di Maria zählt zu den letzten noch aktiven Vertretern der Konkreten Kunst. Seine Arbeiten zeichnen sich durch Klarheit und äusserste Präzision aus — ihn fasziniert «die totale Reduktion». Die Ausstellung zeigt einen Querschnitt seines Lebenswerks.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">18.10. – 29.11.2025</span>
+              <h3>Mädesüss trifft Teufelskralle</h3>
+              <p class="timeline-meta">Erna Hürzeler</p>
+              <p>Die Künstlerin Erna Hürzeler aus Wil zeigt botanisch inspirierte Werke, für die sie Farben direkt aus Pflanzen gewinnt. Die Ausstellung ist die zweite Show der neuen Pop-up-Galerie im Cityhaus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ausstellungen: Variante C - Karten -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Karten</p>
+        <div class="feature-card-row">
+          <article class="feature-card">
+            <img src="assets/gallery-3.svg" alt="Erna Hürzeler — Mädesüss">
+            <div class="feature-card-body">
+              <span class="timeline-date">18.10. – 29.11.2025</span>
+              <h3>Mädesüss trifft Teufelskralle</h3>
+              <p class="timeline-meta">Erna Hürzeler</p>
+              <p>Die Künstlerin Erna Hürzeler aus Wil zeigt botanisch inspirierte Werke, für die sie Farben direkt aus Pflanzen gewinnt. Die Ausstellung ist die zweite Show der neuen Pop-up-Galerie im Cityhaus.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <img src="assets/gallery-1.svg" alt="Arturo Di Maria — Reduktion I">
+            <div class="feature-card-body">
+              <span class="timeline-date">01.03. – 26.04.2025</span>
+              <h3>Kunst im Lagerraum+</h3>
+              <p class="timeline-meta">Arturo Di Maria</p>
+              <p class="accordion-subtitle">Concrete Art — 50 years Creative Power</p>
+              <p>Der aus Sizilien stammende, seit 25 Jahren im Thurgau lebende Arturo Di Maria zählt zu den letzten noch aktiven Vertretern der Konkreten Kunst. Seine Arbeiten zeichnen sich durch Klarheit und äusserste Präzision aus — ihn fasziniert «die totale Reduktion». Die Ausstellung zeigt einen Querschnitt seines Lebenswerks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. VERANSTALTUNGEN ============ -->
+  <section id="veranstaltungen" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="veranstaltungen_title">Veranstaltungen</h2>
+
+      <!-- Veranstaltungen: Variante A - Archiv-Liste -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Archiv-Liste</p>
+        <div class="archive-list">
+          <p class="archive-year">2025</p>
+          <div class="archive-entry">
+            <h3>Erna Hürzeler</h3>
+            <p>Mädesüss trifft Teufelskralle — Kunstdirekt: Thurgauische Kunstgesellschaft mit Dr. Gabrielle Obrist, Kunsthistorikerin</p>
+          </div>
+          <div class="archive-entry">
+            <h3>Arturo Di Maria</h3>
+            <p>Lagerschau+ — Kunstdirekt: Thurgauische Kunstgesellschaft mit Sibylle Omlin, Kunstkritikerin</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Veranstaltungen: Variante B - Zeitstrahl-Punkte -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Zeitstrahl-Punkte</p>
+        <div class="dot-timeline">
+          <div class="dot-item">
+            <div class="dot-marker" aria-hidden="true"></div>
+            <p class="dot-year">2025</p>
+            <h3>Erna Hürzeler</h3>
+            <p>Mädesüss trifft Teufelskralle — Kunstdirekt: Thurgauische Kunstgesellschaft mit Dr. Gabrielle Obrist, Kunsthistorikerin</p>
+          </div>
+          <div class="dot-item">
+            <div class="dot-marker" aria-hidden="true"></div>
+            <p class="dot-year">2025</p>
+            <h3>Arturo Di Maria</h3>
+            <p>Lagerschau+ — Kunstdirekt: Thurgauische Kunstgesellschaft mit Sibylle Omlin, Kunstkritikerin</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Veranstaltungen: Variante C - Programm-Karten -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Programm-Karten</p>
+        <div class="ticket-row">
+          <div class="ticket-card">
+            <p class="ticket-year">2025</p>
+            <h3>Erna Hürzeler</h3>
+            <p>Mädesüss trifft Teufelskralle — Kunstdirekt: Thurgauische Kunstgesellschaft mit Dr. Gabrielle Obrist, Kunsthistorikerin</p>
+          </div>
+          <div class="ticket-card">
+            <p class="ticket-year">2025</p>
+            <h3>Arturo Di Maria</h3>
+            <p>Lagerschau+ — Kunstdirekt: Thurgauische Kunstgesellschaft mit Sibylle Omlin, Kunstkritikerin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. KÜNSTLER ============ -->
+  <section id="kuenstler" class="section section-tint">
+    <div class="container">
+      <h2 class="section-title" data-i18n="kuenstler_title">Künstler</h2>
+
+      <!-- Künstler: Variante A - Karten-Grid -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Karten-Grid</p>
+        <div class="artist-card-grid">
+          <article class="artist-card">
+            <img src="assets/artist-huerzeler.svg" alt="Erna Hürzeler">
+            <h3>Erna Hürzeler</h3>
+            <p>Erna Hürzeler lebt und arbeitet in Wil. Für ihre Werke verwendet sie Farben, die sie selbst aus Pflanzen gewinnt — ein aufwendiges Verfahren, das ihre botanisch inspirierte Kunst prägt. Im Cityhaus zeigt sie mit «Mädesüss trifft Teufelskralle» eine Auswahl ihrer Pflanzenkunst.</p>
+            <!-- Placeholder-Link: reale PDF-Vita wird später ergänzt -->
+            <a href="#" class="artist-link">Vita (PDF)</a>
+          </article>
+          <article class="artist-card">
+            <img src="assets/artist-dimaria.svg" alt="Arturo Di Maria">
+            <h3>Arturo Di Maria</h3>
+            <p>Arturo Di Maria wurde in Sizilien geboren und lebt seit 25 Jahren im Thurgau. Er gilt als einer der letzten noch aktiven Vertreter der Konkreten Kunst und ist bekannt für Werke von grosser Klarheit und Präzision. Seine Ausstellung «Reduktion» zeigt einen Querschnitt seines Lebenswerks.</p>
+            <a href="https://dimaria.ch" class="artist-link" target="_blank" rel="noopener">dimaria.ch</a>
+          </article>
+          <article class="artist-card">
+            <img src="assets/artist-wenczel.svg" alt="Helmut Wenczel">
+            <h3>Helmut Wenczel</h3>
+            <p class="artist-placeholder">Biografie folgt</p>
+            <a href="https://www.kunstmuseum.tg.ch" class="artist-link" target="_blank" rel="noopener">kunstmuseum.tg.ch</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Künstler: Variante B - Grosses Portrait-Feature -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Grosses Portrait-Feature</p>
+        <div class="portrait-feature-row">
+          <img src="assets/artist-huerzeler.svg" alt="Erna Hürzeler">
+          <div class="portrait-feature-text">
+            <h3>Erna Hürzeler</h3>
+            <p>Erna Hürzeler lebt und arbeitet in Wil. Für ihre Werke verwendet sie Farben, die sie selbst aus Pflanzen gewinnt — ein aufwendiges Verfahren, das ihre botanisch inspirierte Kunst prägt. Im Cityhaus zeigt sie mit «Mädesüss trifft Teufelskralle» eine Auswahl ihrer Pflanzenkunst.</p>
+            <a href="#" class="artist-link">Vita (PDF)</a>
+          </div>
+        </div>
+        <div class="portrait-feature-row portrait-feature-reverse">
+          <img src="assets/artist-dimaria.svg" alt="Arturo Di Maria">
+          <div class="portrait-feature-text">
+            <h3>Arturo Di Maria</h3>
+            <p>Arturo Di Maria wurde in Sizilien geboren und lebt seit 25 Jahren im Thurgau. Er gilt als einer der letzten noch aktiven Vertreter der Konkreten Kunst und ist bekannt für Werke von grosser Klarheit und Präzision. Seine Ausstellung «Reduktion» zeigt einen Querschnitt seines Lebenswerks.</p>
+            <a href="https://dimaria.ch" class="artist-link" target="_blank" rel="noopener">dimaria.ch</a>
+          </div>
+        </div>
+        <div class="portrait-feature-row">
+          <img src="assets/artist-wenczel.svg" alt="Helmut Wenczel">
+          <div class="portrait-feature-text">
+            <h3>Helmut Wenczel</h3>
+            <p class="artist-placeholder">Biografie folgt</p>
+            <a href="https://www.kunstmuseum.tg.ch" class="artist-link" target="_blank" rel="noopener">kunstmuseum.tg.ch</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Künstler: Variante C - Kompakte Liste -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Kompakte Liste</p>
+        <div class="artist-compact-list">
+          <div class="artist-compact-row">
+            <img src="assets/artist-huerzeler.svg" alt="Erna Hürzeler">
+            <span class="artist-compact-name">Erna Hürzeler</span>
+            <a href="#" class="artist-link">Vita (PDF)</a>
+          </div>
+          <div class="artist-compact-row">
+            <img src="assets/artist-dimaria.svg" alt="Arturo Di Maria">
+            <span class="artist-compact-name">Arturo Di Maria</span>
+            <a href="https://dimaria.ch" class="artist-link" target="_blank" rel="noopener">dimaria.ch</a>
+          </div>
+          <div class="artist-compact-row">
+            <img src="assets/artist-wenczel.svg" alt="Helmut Wenczel">
+            <span class="artist-compact-name">Helmut Wenczel</span>
+            <a href="https://www.kunstmuseum.tg.ch" class="artist-link" target="_blank" rel="noopener">kunstmuseum.tg.ch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. PUBLIKATIONEN ============ -->
+  <section id="publikationen" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="publikationen_title">Publikationen</h2>
+      <p class="section-intro">Presseartikel über die Künstlerinnen und Künstler des Cityhaus.</p>
+
+      <!-- Publikationen: Variante A - Listenartig -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Listenartig</p>
+        <ul class="press-list">
+          <li>
+            <a href="https://www.tagblatt.ch/kultur/ostschweiz/portraet-mich-fasziniert-die-totale-reduktion-der-thurgauer-arturo-di-maria-gehoert-zu-den-letzten-noch-lebenden-vertretern-der-konkreten-kunst-ld.2744506" target="_blank" rel="noopener">Porträt: «Mich fasziniert die totale Reduktion» — der Thurgauer Arturo Di Maria gehört zu den letzten noch lebenden Vertretern der Konkreten Kunst</a>
+            <span class="press-source">tagblatt.ch</span>
+          </li>
+          <li>
+            <a href="https://www.tagblatt.ch/kultur/ostschweiz/erna-huerzeler-zeigt-ihre-pflanzenkunst-im-cityhaus-weinfelden-ld.4037008" target="_blank" rel="noopener">Erna Hürzeler zeigt ihre Pflanzenkunst im Cityhaus Weinfelden</a>
+            <span class="press-source">tagblatt.ch</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Publikationen: Variante B - Zitat-Karten -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Zitat-Karten</p>
+        <div class="quote-card-row">
+          <a class="quote-card" href="https://www.tagblatt.ch/kultur/ostschweiz/portraet-mich-fasziniert-die-totale-reduktion-der-thurgauer-arturo-di-maria-gehoert-zu-den-letzten-noch-lebenden-vertretern-der-konkreten-kunst-ld.2744506" target="_blank" rel="noopener">
+            <span class="quote-source-badge">tagblatt.ch</span>
+            <p class="quote-headline">«Mich fasziniert die totale Reduktion» — der Thurgauer Arturo Di Maria gehört zu den letzten noch lebenden Vertretern der Konkreten Kunst</p>
+          </a>
+          <a class="quote-card" href="https://www.tagblatt.ch/kultur/ostschweiz/erna-huerzeler-zeigt-ihre-pflanzenkunst-im-cityhaus-weinfelden-ld.4037008" target="_blank" rel="noopener">
+            <span class="quote-source-badge">tagblatt.ch</span>
+            <p class="quote-headline">Erna Hürzeler zeigt ihre Pflanzenkunst im Cityhaus Weinfelden</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Publikationen: Variante C - Zeitungsraster -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Zeitungsraster</p>
+        <div class="clipping-grid">
+          <a class="clipping-item" href="https://www.tagblatt.ch/kultur/ostschweiz/portraet-mich-fasziniert-die-totale-reduktion-der-thurgauer-arturo-di-maria-gehoert-zu-den-letzten-noch-lebenden-vertretern-der-konkreten-kunst-ld.2744506" target="_blank" rel="noopener">
+            <h3>Porträt: «Mich fasziniert die totale Reduktion» — der Thurgauer Arturo Di Maria gehört zu den letzten noch lebenden Vertretern der Konkreten Kunst</h3>
+            <span class="press-source">tagblatt.ch</span>
+          </a>
+          <a class="clipping-item" href="https://www.tagblatt.ch/kultur/ostschweiz/erna-huerzeler-zeigt-ihre-pflanzenkunst-im-cityhaus-weinfelden-ld.4037008" target="_blank" rel="noopener">
+            <h3>Erna Hürzeler zeigt ihre Pflanzenkunst im Cityhaus Weinfelden</h3>
+            <span class="press-source">tagblatt.ch</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. BESUCHERINFO / KONTAKT ============ -->
+  <section id="kontakt" class="section section-tint">
+    <div class="container">
+      <h2 class="section-title" data-i18n="kontakt_title">Besucherinfo</h2>
+
+      <!-- Kontakt: Variante A - Karten-Reihe + echte Karte -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung A — Karten-Reihe + echte Karte</p>
+        <div class="info-card-row">
+          <div class="info-card">
+            <h3>Cityhaus Weinfelden</h3>
+            <p>Pestalozzistrasse 12<br>8570 Weinfelden<br><a href="mailto:kontakt@cityhaus-weinfelden.ch">kontakt@cityhaus-weinfelden.ch</a></p>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="kontakt_hours_title">Öffnungszeiten</h3>
+            <p>Samstag 13–17 Uhr<br>Eintritt frei.</p>
+          </div>
+        </div>
+        <div id="kontakt-map-a" class="leaflet-map" role="img" aria-label="Standortkarte Cityhaus Weinfelden"></div>
+
+        <form class="contact-form" id="contact-form-a" novalidate>
+          <h3>Anfrage</h3>
+          <div class="form-row">
+            <label for="name-a">Name</label>
+            <input type="text" id="name-a" name="name" required>
+          </div>
+          <div class="form-row">
+            <label for="email-a">E-Mail</label>
+            <input type="email" id="email-a" name="email" required>
+          </div>
+          <div class="form-row">
+            <label for="message-a">Nachricht</label>
+            <textarea id="message-a" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Anfrage senden</button>
+          <p class="form-confirmation" hidden>Danke für deine Anfrage!</p>
+        </form>
+      </div>
+
+      <!-- Kontakt: Variante B - Info-Tabelle -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung B — Info-Tabelle</p>
+        <table class="info-table">
+          <tbody>
+            <tr><th>Adresse</th><td>Cityhaus Weinfelden, Pestalozzistrasse 12, 8570 Weinfelden</td></tr>
+            <tr><th data-i18n="kontakt_hours_title">Öffnungszeiten</th><td>Samstag 13–17 Uhr, Eintritt frei.</td></tr>
+            <tr><th>E-Mail</th><td><a href="mailto:kontakt@cityhaus-weinfelden.ch">kontakt@cityhaus-weinfelden.ch</a></td></tr>
+          </tbody>
+        </table>
+
+        <form class="contact-form contact-form-compact" id="contact-form-b" novalidate>
+          <h3>Anfrage</h3>
+          <div class="form-row">
+            <label for="name-b">Name</label>
+            <input type="text" id="name-b" name="name" required>
+          </div>
+          <div class="form-row">
+            <label for="email-b">E-Mail</label>
+            <input type="email" id="email-b" name="email" required>
+          </div>
+          <div class="form-row">
+            <label for="message-b">Nachricht</label>
+            <textarea id="message-b" name="message" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Anfrage senden</button>
+          <p class="form-confirmation" hidden>Danke für deine Anfrage!</p>
+        </form>
+      </div>
+
+      <!-- Kontakt: Variante C - Split-Screen -->
+      <div class="variant-block">
+        <p class="variant-tag">Darstellung C — Split-Screen</p>
+        <div class="split-screen">
+          <div class="split-screen-info">
+            <div class="map-placeholder" aria-hidden="true">
+              <span class="map-pin">&#128205;</span>
+            </div>
+            <h3>Cityhaus Weinfelden</h3>
+            <p>Pestalozzistrasse 12<br>8570 Weinfelden<br><a href="mailto:kontakt@cityhaus-weinfelden.ch">kontakt@cityhaus-weinfelden.ch</a></p>
+            <h3 data-i18n="kontakt_hours_title">Öffnungszeiten</h3>
+            <p>Samstag 13–17 Uhr<br>Eintritt frei.</p>
+          </div>
+          <div class="split-screen-form">
+            <form class="contact-form" id="contact-form-c" novalidate>
+              <h3>Anfrage</h3>
+              <div class="form-row">
+                <label for="name-c">Name</label>
+                <input type="text" id="name-c" name="name" required>
+              </div>
+              <div class="form-row">
+                <label for="email-c">E-Mail</label>
+                <input type="email" id="email-c" name="email" required>
+              </div>
+              <div class="form-row">
+                <label for="message-c">Nachricht</label>
+                <textarea id="message-c" name="message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Anfrage senden</button>
+              <p class="form-confirmation" hidden>Danke für deine Anfrage!</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ SHARED LIGHTBOX (Galerie Variante C) ============ -->
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Schliessen">&times;</button>
+  <img src="" alt="" id="lightbox-img">
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Cityhaus Weinfelden</p>
+    <p class="footer-note">Dies ist ein Design-Konzept mit mehreren Layout-Varianten pro Sektion.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="script.js"></script>
+</body>
+</html>
